@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+
+  <!-- FORCER HTML RENDERER -->
+  <script>
+    window.flutterWebRenderer = "html";
+    window.flutterConfiguration = {
+      canvasKitBaseUrl: null, // Désactiver CanvasKit
+      useHtmlRenderer: true   // Forcer HTML renderer
+    };
+  </script>
+
+  <title>MediCare</title>
+  <link rel="manifest" href="manifest.json">
+
+
+</head>
+<body>
+
+<!-- Script Flutter -->
+<script src="flutter.js" defer></script>
+
+<script>
+  // Désactiver le cache problématique
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(registrations) {
+      for (let registration of registrations) {
+        registration.unregister();
+      }
+    });
+  }
+
+  window.addEventListener('load', function(ev) {
+    // Charger Flutter
+    _flutter.loader.loadEntrypoint({
+      onEntrypointLoaded: async function(engineInitializer) {
+        const appRunner = await engineInitializer.initializeEngine();
+        await appRunner.runApp();
+      }
+    });
+  });
+</script>
+</body>
+</html>
