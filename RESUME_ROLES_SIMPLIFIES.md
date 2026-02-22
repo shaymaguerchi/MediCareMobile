@@ -1,1 +1,0 @@
-# ✅ Résumé : Simplification des Rôles Medi
